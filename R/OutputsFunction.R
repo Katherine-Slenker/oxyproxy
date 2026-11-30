@@ -126,6 +126,7 @@ Outputs <- function(inputs = 0, sweating_species = FALSE) {
 
 #' Validate required input columns and data types
 #' @param inputs Input data frame to validate
+#' @return Called for its side effect: stops with an error if `inputs` is invalid.
 #' @keywords internal
 validate_inputs <- function(inputs) {
   required_cols <- c(

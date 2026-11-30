@@ -9,6 +9,9 @@ validate_inputs(inputs)
 \arguments{
 \item{inputs}{Input data frame to validate}
 }
+\value{
+Called for its side effect: stops with an error if \code{inputs} is invalid.
+}
 \description{
 Validate required input columns and data types
 }
