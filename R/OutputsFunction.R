@@ -1,4 +1,4 @@
-#' Calculates all variables of oxygen input from physiology and diet.
+#' Calculates all variables of oxygen output from physiology and diet.
 #'
 #' This function combines the Species, Food, and Inputs functions to calculate oxygen outputs
 #' such as dry fecal mass, water loss from feces, water vapor losses through feces,sweat, respiration (CO2), and panting,

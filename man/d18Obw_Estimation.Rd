@@ -2,7 +2,7 @@
 % Please edit documentation in R/d18OBWFunction.R
 \name{d18Obw_Estimation}
 \alias{d18Obw_Estimation}
-\title{Calculate estimate of oxygen-18 enrichment of animal bodywater based on
+\title{Calculate estimate of oxygen-18 enrichment of animal body water based on
 flux of oxygen input and outputs.}
 \usage{
 d18Obw_Estimation(outputs = 0)
@@ -11,31 +11,31 @@ d18Obw_Estimation(outputs = 0)
 \item{outputs}{Data frame of oxygen output data, as returned by
 \code{\link[=Outputs]{Outputs()}}. Must carry the columns listed below.
 \describe{
-\item{MolesO2Air}{Numeric. Moles of oxygen from air}
-\item{d18Oairtakenup}{Numeric. }
-\item{WV}{Numeric. Water vapor in the atmosphere.}
-\item{dairH2OSW}{Numeric. }
-\item{dfoodO2SW}{Numeric. }
-\item{dryOinflux}{Numeric. Dry oxygen influx}
-\item{dfoodH2Osw}{Numeric.}
-\item{WaterinFood}{Numeric.}
-\item{DrinkingWater}{Numeric.}
-\item{WVCO2}{Numeric.}
-\item{WVNose}{Numeric.}
-\item{WVMouth}{Numeric.}
-\item{WVSkin}{Numeric.}
-\item{WVSweat}{Numeric.}
-\item{WVUrine}{Numeric.}
-\item{WVFecal}{Numeric.}
-\item{Urea}{Numeric.}
-\item{d18Osw}{Numeric.}
+\item{MolesO2Air}{Numeric. Moles of oxygen from air.}
+\item{d18Oairtakenup}{Numeric. d18O of atmospheric oxygen taken up (per mil).}
+\item{WV}{Numeric. Atmospheric water vapor (moles H2O).}
+\item{dairH2OSW}{Numeric. Difference between air water vapor and surface water d18O (per mil).}
+\item{dfoodO2SW}{Numeric. d18O of food oxygen relative to surface water (per mil).}
+\item{dryOinflux}{Numeric. Dry oxygen influx from food (moles O2).}
+\item{dfoodH2Osw}{Numeric. d18O of food water relative to surface water (per mil).}
+\item{WaterinFood}{Numeric. Water vapor from food (moles H2O).}
+\item{DrinkingWater}{Numeric. Drinking water vapor (moles H2O).}
+\item{WVCO2}{Numeric. Oxygen lost as exhaled CO2 (moles).}
+\item{WVNose}{Numeric. Water vapor lost through nasal respiration (moles H2O).}
+\item{WVMouth}{Numeric. Water vapor lost through oral respiration and panting (moles H2O).}
+\item{WVSkin}{Numeric. Water vapor lost through the skin (moles H2O).}
+\item{WVSweat}{Numeric. Water vapor lost through sweat (moles H2O).}
+\item{WVUrine}{Numeric. Water vapor lost in urine (moles H2O).}
+\item{WVFecal}{Numeric. Water vapor lost in feces (moles H2O).}
+\item{Urea}{Numeric. Oxygen lost in urea.}
+\item{d18Osw}{Numeric. d18O of surface water (per mil VSMOW).}
 }}
 }
 \value{
 Data frame with estimated d18Obw, d18Oenamel-phosphate, and d18Oenamel-carbonate.
 }
 \description{
-This function combines the Species, Inputs, and Outputs functions to generate estimates of oxygen-18 enrichment of animal bodywater, enamel-phosphate,
+This function combines the Species, Inputs, and Outputs functions to generate estimates of oxygen-18 enrichment of animal body water, enamel-phosphate,
 and enamel-carbonate.
 }
 \examples{

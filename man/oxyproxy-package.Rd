@@ -6,7 +6,7 @@
 \alias{oxyproxy-package}
 \title{oxyproxy: Steady-State Mass Balance Model of Oxygen Flux in Animal Body Water}
 \description{
-Generates a predicted value of oxygen-18 enrichment in animal bodywater and tooth enamel given all oxygen inputs (atmospheric oxygen, air water vapor, bound oxygen in food, free water in food, and drinking water), oxygen outputs (exhaled CO2, urea, fecal water, urine, respiratory water vapor, transcutaneous water vapor, and sweat), and species-specific values (body mass, water economy index) relative to environmental values (temperature, oxygen-18 enrichment of surface water, and relative humidity).
+Generates a predicted value of oxygen-18 enrichment in animal body water and tooth enamel given all oxygen inputs (atmospheric oxygen, air water vapor, bound oxygen in food, free water in food, and drinking water), oxygen outputs (exhaled CO2, urea, fecal water, urine, respiratory water vapor, transcutaneous water vapor, and sweat), and species-specific values (body mass, water economy index) relative to environmental values (temperature, oxygen-18 enrichment of surface water, and relative humidity), following the steady-state mass balance model of Kohn (1996) \doi{10.1016/S0016-7037(96)00240-2}. The model can also be run in reverse to estimate relative humidity from measured oxygen-18 enrichment of tooth enamel carbonate.
 }
 \details{
 oxyproxy implements the steady-state mass balance model of oxygen flux in
@@ -27,7 +27,9 @@ stages \code{\link[=RH_Estimation_d18O]{RH_Estimation_d18O()}}, \code{\link[=RH_
 \code{\link[=RH_Estimation_Inputs]{RH_Estimation_Inputs()}} and \code{\link[=RH_Estimation]{RH_Estimation()}}.
 
 Any argument accepts a vector, in which case the model is evaluated over
-every combination of the supplied values.
+every combination of the supplied values. In \code{\link[=OxyProxy]{OxyProxy()}} and
+\code{\link[=RH_Estimation_OxyProxy]{RH_Estimation_OxyProxy()}}, any model argument left out is replaced with the
+Herbivore Standard reference animal's value.
 }
 \examples{
 # Forward: estimate d18O body water for a herbivore
@@ -43,10 +45,10 @@ OxyProxy(
 # Inverse: recover relative humidity from the enamel carbonate value
 RH_Estimation_OxyProxy(
   sampled_d18Ocarbonate = 26.053638,
-  model_air_temperature = 15, model_d18O_Surfacewater = -3.25,
+  model_air_temperature = 15, model_d18O_surfacewater = -3.25,
   model_Digestibility_of_food = 0.7, model_Carbohydrate_Content = 0.85,
   model_Protein_Content = 0.1, model_Fat_Content = 0.05,
-  model_Free_Water_Content_Food = 0.65, model_Body_mass = 30,
+  model_Free_Water_Content_Food = 0.65, model_bodymass = 30,
   model_WaterEconomyIndex = 0.25, PlotRange = FALSE
 )
 }

@@ -17,14 +17,25 @@
 #'   returned by [RH_Estimation_d18O()].
 #' @param outputs Data frame of oxygen output data, as returned by
 #'   [Outputs()].
-#' @param printinfo Logical. If TRUE, prints the computed Humidity values.
+#' @param printinfo Logical. If TRUE, reports the computed Humidity values as a message.
 #'
 #' @return Data frame relative humidity estimates and values of dependent variables.
 #'   Estimated humidity is not constrained to 0-1; the function warns when any
 #'   estimate falls outside this range or requires negative drinking water intake.
 #'
 #' @examples
-#' # herbivore_d18OBW <- RH_Estimation(df)
+#' # Herbivore Standard animal with a measured enamel carbonate d18O of 26.05 per mil
+#' d18O_bw <- RH_Estimation_d18O(d18O_carbonate = 26.05)
+#' species_out <- Species(body_mass = 30, water_economy_index = 0.25)
+#' food_out <- Food(
+#'   digestibility_of_food = 0.7, Carbohydrate_Content = 0.85,
+#'   Protein_Content = 0.1, Fat_Content = 0.05, Free_Water_Content_Food = 0.65
+#' )
+#' env_out <- RH_Estimation_Environment(air_temperature = 15, d18O_surface_water = -3.25)
+#' inputs_out <- RH_Estimation_Inputs(species = species_out, food = food_out, environment = env_out)
+#' outputs_out <- Outputs(inputs = inputs_out, sweating_species = FALSE)
+#'
+#' RH_Estimation(rh_estimation_d18O = d18O_bw, outputs = outputs_out)$Humidity
 #'
 #' @export
 ### SET VARIABLE-OF-INTEREST FUNCTION (EX:RELATIVE HUMIDITY)
@@ -128,8 +139,7 @@ RH_Estimation <- function(rh_estimation_d18O = 0, outputs = 0, printinfo = FALSE
   }
   
   if (printinfo == TRUE) {
-    message("Humidity: ")
-    print(paste(round(DF_outputs[, c("Humidity")] * 100), "%"))
+    message("Humidity: ", paste0(round(DF_outputs$Humidity * 100), "%", collapse = ", "))
   }
   
   return(DF_outputs)

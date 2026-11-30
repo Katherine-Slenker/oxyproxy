@@ -24,7 +24,7 @@
 #'     \item UrinaryH2OLoss - Water lost as urine (moles H2O)
 #'     \item WVUrine - Water vapor loss via urine (moles H2O)
 #'     }
-
+#'
 #' @param changeConstant Boolean. Default is FALSE. If changed to TRUE, user can modify constants injected in calculus (e.g. OCF, Zfactor, d18Oairtakenup)
 #' @examples
 #' # Example for a plains bison (Bison bison bison)
@@ -50,6 +50,10 @@ Species <- function(body_mass = numeric(0), water_economy_index = numeric(0), ch
   }
   if (any(water_economy_index <= 0)) {
     stop("Enter Water Economy Index value between 0 and 1")
+  }
+
+  if (isTRUE(changeConstant) && !interactive()) {
+    stop("changeConstant = TRUE prompts for new constant values, so it needs an interactive R session")
   }
 
   ## 1. PREPPING DATAFRAME FOR OUTPUTS ===========================================

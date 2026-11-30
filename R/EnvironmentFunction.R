@@ -24,7 +24,7 @@
 #'   \item WVinLungs - Water vapor taken in lungs via respiration (mol)
 #'   \item WV - Atmospheric water vapor (mol)
 #'   \item d18Osw - d18O enrichment of surface water (per mil)
-#'   \item dairH2O - d18O enirchment of inhaled air (per mil)
+#'   \item dairH2O - d18O enrichment of inhaled air (per mil)
 #'   \item dairH2OSW - Difference between air and surface water d18O enrichment (per mil)
 #'   \item d18OleafH2O - d18O enrichment of leaf water (per mil)
 #'   \item d18Oleafcellulose - d18O enrichment of leaf cellulose (per mil)

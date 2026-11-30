@@ -19,7 +19,9 @@
 #' [RH_Estimation_Inputs()] and [RH_Estimation()].
 #'
 #' Any argument accepts a vector, in which case the model is evaluated over
-#' every combination of the supplied values.
+#' every combination of the supplied values. In [OxyProxy()] and
+#' [RH_Estimation_OxyProxy()], any model argument left out is replaced with the
+#' Herbivore Standard reference animal's value.
 #'
 #' @examples
 #' # Forward: estimate d18O body water for a herbivore
@@ -35,10 +37,10 @@
 #' # Inverse: recover relative humidity from the enamel carbonate value
 #' RH_Estimation_OxyProxy(
 #'   sampled_d18Ocarbonate = 26.053638,
-#'   model_air_temperature = 15, model_d18O_Surfacewater = -3.25,
+#'   model_air_temperature = 15, model_d18O_surfacewater = -3.25,
 #'   model_Digestibility_of_food = 0.7, model_Carbohydrate_Content = 0.85,
 #'   model_Protein_Content = 0.1, model_Fat_Content = 0.05,
-#'   model_Free_Water_Content_Food = 0.65, model_Body_mass = 30,
+#'   model_Free_Water_Content_Food = 0.65, model_bodymass = 30,
 #'   model_WaterEconomyIndex = 0.25, PlotRange = FALSE
 #' )
 "_PACKAGE"

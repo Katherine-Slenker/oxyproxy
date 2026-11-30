@@ -15,7 +15,7 @@ returned by \code{\link[=RH_Estimation_d18O]{RH_Estimation_d18O()}}.}
 \item{outputs}{Data frame of oxygen output data, as returned by
 \code{\link[=Outputs]{Outputs()}}.}
 
-\item{printinfo}{Logical. If TRUE, prints the computed Humidity values.}
+\item{printinfo}{Logical. If TRUE, reports the computed Humidity values as a message.}
 }
 \value{
 Data frame relative humidity estimates and values of dependent variables.
@@ -35,6 +35,17 @@ calculations assume that the oxygen-18 enrichment of stem water is equivalent
 to that of surface waters.
 }
 \examples{
-# herbivore_d18OBW <- RH_Estimation(df)
+# Herbivore Standard animal with a measured enamel carbonate d18O of 26.05 per mil
+d18O_bw <- RH_Estimation_d18O(d18O_carbonate = 26.05)
+species_out <- Species(body_mass = 30, water_economy_index = 0.25)
+food_out <- Food(
+  digestibility_of_food = 0.7, Carbohydrate_Content = 0.85,
+  Protein_Content = 0.1, Fat_Content = 0.05, Free_Water_Content_Food = 0.65
+)
+env_out <- RH_Estimation_Environment(air_temperature = 15, d18O_surface_water = -3.25)
+inputs_out <- RH_Estimation_Inputs(species = species_out, food = food_out, environment = env_out)
+outputs_out <- Outputs(inputs = inputs_out, sweating_species = FALSE)
+
+RH_Estimation(rh_estimation_d18O = d18O_bw, outputs = outputs_out)$Humidity
 
 }

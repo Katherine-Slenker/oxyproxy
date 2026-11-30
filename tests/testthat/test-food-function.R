@@ -60,10 +60,10 @@ describe("Food()", {
   })
 
   it("returns the full factorial cross for vector inputs", {
-    out <- Food(
+    out <- suppressWarnings(Food(
       digestibility_of_food = c(0.5, 0.6), Carbohydrate_Content = c(0.7, 0.8),
       Protein_Content = 0.1, Fat_Content = 0.1, Free_Water_Content_Food = 0.4
-    )
+    ))
     expect_equal(nrow(out), 2 * 2)
   })
 
@@ -72,11 +72,18 @@ describe("Food()", {
     expect_equal(out$Digestibility, 1)
   })
 
-  it("doesn't enforce that Carbohydrate/Protein/Fat content sum to 1", {
-    # Only a caution message is printed; nothing rejects macronutrients
-    # that don't sum to 1.
-    out <- Food(digestibility_of_food = 0.6, Carbohydrate_Content = 0.9, Protein_Content = 0.9, Fat_Content = 0.9, Free_Water_Content_Food = 0.4)
+  it("warns, but still runs, when Carbohydrate/Protein/Fat content don't sum to 1", {
+    expect_warning(
+      out <- Food(digestibility_of_food = 0.6, Carbohydrate_Content = 0.9, Protein_Content = 0.9, Fat_Content = 0.9, Free_Water_Content_Food = 0.4),
+      "sum to 1"
+    )
     expect_equal(out$EEE, 0.9)
+  })
+
+  it("accepts macronutrient fractions that sum to 1 up to rounding", {
+    expect_no_warning(suppressMessages(
+      Food(digestibility_of_food = 0.592, Carbohydrate_Content = 0.82, Protein_Content = 0.11, Fat_Content = 0.07, Free_Water_Content_Food = 0.6)
+    ))
   })
 
 })
@@ -108,7 +115,7 @@ describe("Food() proportion bounds", {
 
   it("still accepts zero for macronutrients and free water", {
     # A zero-fat diet and completely dry food are both physically real.
-    expect_no_error(suppressMessages(do.call(Food, valid(Fat_Content = 0))))
+    expect_no_error(suppressWarnings(suppressMessages(do.call(Food, valid(Fat_Content = 0)))))
     expect_no_error(suppressMessages(do.call(Food, valid(Free_Water_Content_Food = 0))))
   })
 })

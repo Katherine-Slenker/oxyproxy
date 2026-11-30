@@ -1,9 +1,11 @@
-#' Plots estimates of oxygen-18 enrichment of animal bodywater based on
-#' flux of oxygen input and outputs against variables input by user.
+#' Estimates oxygen-18 enrichment of animal body water and tooth enamel from
+#' fluxes of oxygen inputs and outputs.
 #'
-#' This function combines the Species, Food, Environment, Inputs, and Ouputs,
-#' and d18Obodywater functions to generate plots of estimates of oxygen-18
-#' enrichment of animal bodywater against variables input by user.
+#' This function combines the Species, Food, Environment, Inputs, Outputs, and
+#' d18Obw_Estimation functions to estimate oxygen-18 enrichment of animal body
+#' water, enamel phosphate, and enamel carbonate. Any argument can be a vector,
+#' in which case the model is evaluated for every combination of values, and
+#' (with `PlotRange = TRUE`) d18Obw is plotted against each varying argument.
 #'
 #' @param model_bodymass Numeric. Body mass in kg. Must be greater than 0.
 #' @param model_WaterEconomyIndex Numeric. Water economy index (ml/kJ). Must be
@@ -25,13 +27,21 @@
 #' @param model_d18O_surfacewater Numeric. d18O of local surface water
 #'   (per mil VSMOW). Zero and negative values are valid.
 #' @param changeConstant Logical. If TRUE, prompts for values overriding the
-#'   model constants. Defaults to FALSE.
+#'   model constants (interactive sessions only). Defaults to FALSE.
 #' @param sweating_species Logical. Whether the species sweats. Defaults to FALSE.
 #' @param PlotRange Logical. If TRUE, plots d18Obw against any argument given
 #'   more than one value. Defaults to TRUE.
 #'
-#' @return Data frame of d18Obw, d18Ophos, and d18Ocarb estimates for every
-#'   combination of the supplied arguments.
+#' @details
+#' Any model argument left out (`NULL`, the default) is replaced with the
+#' corresponding Herbivore Standard value, a self-consistent reference animal:
+#' body mass 30 kg, WEI 0.25, carbohydrate 0.85, protein 0.1, fat 0.05,
+#' digestibility 0.7, free water content of food 0.65, air temperature 15 deg C,
+#' relative humidity 0.75, d18Osw -3.25 per mil. The function reports which
+#' arguments it substituted.
+#'
+#' @return Data frame of d18Obw, d18Ophos, and d18Ocarb estimates (with all
+#'   intermediate values) for every combination of the supplied arguments.
 #'
 #' @examples
 #' # Single set of parameters for a herbivore
@@ -50,11 +60,39 @@
 #'   PlotRange = FALSE
 #' )
 #'
+#' # The Herbivore Standard animal (all model arguments left out)
+#' OxyProxy(PlotRange = FALSE)
+#'
 #' @export
-OxyProxy <- function(model_bodymass = 0, model_WaterEconomyIndex = 0, model_Digestibility_of_food = 0,
-                               model_Carbohydrate_Content = 0, model_Protein_Content = 0,
-                               model_Fat_Content = 0, model_Free_Water_Content_Food = 0, model_air_temperature = 0,
-                               model_Relative_Humidity = 0, model_d18O_surfacewater = 0, changeConstant = FALSE, sweating_species = FALSE, PlotRange = TRUE) {
+OxyProxy <- function(model_bodymass = NULL, model_WaterEconomyIndex = NULL, model_Digestibility_of_food = NULL,
+                     model_Carbohydrate_Content = NULL, model_Protein_Content = NULL,
+                     model_Fat_Content = NULL, model_Free_Water_Content_Food = NULL, model_air_temperature = NULL,
+                     model_Relative_Humidity = NULL, model_d18O_surfacewater = NULL, changeConstant = FALSE,
+                     sweating_species = FALSE, PlotRange = TRUE) {
+  ## Herbivore Standard values for any omitted argument
+  args <- fill_herbivore_standard(list(
+    model_bodymass = model_bodymass,
+    model_WaterEconomyIndex = model_WaterEconomyIndex,
+    model_Digestibility_of_food = model_Digestibility_of_food,
+    model_Carbohydrate_Content = model_Carbohydrate_Content,
+    model_Protein_Content = model_Protein_Content,
+    model_Fat_Content = model_Fat_Content,
+    model_Free_Water_Content_Food = model_Free_Water_Content_Food,
+    model_air_temperature = model_air_temperature,
+    model_Relative_Humidity = model_Relative_Humidity,
+    model_d18O_surfacewater = model_d18O_surfacewater
+  ))
+  model_bodymass <- args$model_bodymass
+  model_WaterEconomyIndex <- args$model_WaterEconomyIndex
+  model_Digestibility_of_food <- args$model_Digestibility_of_food
+  model_Carbohydrate_Content <- args$model_Carbohydrate_Content
+  model_Protein_Content <- args$model_Protein_Content
+  model_Fat_Content <- args$model_Fat_Content
+  model_Free_Water_Content_Food <- args$model_Free_Water_Content_Food
+  model_air_temperature <- args$model_air_temperature
+  model_Relative_Humidity <- args$model_Relative_Humidity
+  model_d18O_surfacewater <- args$model_d18O_surfacewater
+
   ## Species
   OS <- Species(body_mass = model_bodymass, water_economy_index = model_WaterEconomyIndex, changeConstant = changeConstant)
 
@@ -110,6 +148,6 @@ OxyProxy <- function(model_bodymass = 0, model_WaterEconomyIndex = 0, model_Dige
     }
   }
 
-  # Output of Oxy Proxy Function ========
+  # Output of OxyProxy() ========
   return(d18O)
 }

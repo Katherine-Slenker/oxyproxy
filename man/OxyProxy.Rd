@@ -2,20 +2,20 @@
 % Please edit documentation in R/OxyProxy.R
 \name{OxyProxy}
 \alias{OxyProxy}
-\title{Plots estimates of oxygen-18 enrichment of animal bodywater based on
-flux of oxygen input and outputs against variables input by user.}
+\title{Estimates oxygen-18 enrichment of animal body water and tooth enamel from
+fluxes of oxygen inputs and outputs.}
 \usage{
 OxyProxy(
-  model_bodymass = 0,
-  model_WaterEconomyIndex = 0,
-  model_Digestibility_of_food = 0,
-  model_Carbohydrate_Content = 0,
-  model_Protein_Content = 0,
-  model_Fat_Content = 0,
-  model_Free_Water_Content_Food = 0,
-  model_air_temperature = 0,
-  model_Relative_Humidity = 0,
-  model_d18O_surfacewater = 0,
+  model_bodymass = NULL,
+  model_WaterEconomyIndex = NULL,
+  model_Digestibility_of_food = NULL,
+  model_Carbohydrate_Content = NULL,
+  model_Protein_Content = NULL,
+  model_Fat_Content = NULL,
+  model_Free_Water_Content_Food = NULL,
+  model_air_temperature = NULL,
+  model_Relative_Humidity = NULL,
+  model_d18O_surfacewater = NULL,
   changeConstant = FALSE,
   sweating_species = FALSE,
   PlotRange = TRUE
@@ -52,7 +52,7 @@ between 0 and 1.}
 (per mil VSMOW). Zero and negative values are valid.}
 
 \item{changeConstant}{Logical. If TRUE, prompts for values overriding the
-model constants. Defaults to FALSE.}
+model constants (interactive sessions only). Defaults to FALSE.}
 
 \item{sweating_species}{Logical. Whether the species sweats. Defaults to FALSE.}
 
@@ -60,13 +60,23 @@ model constants. Defaults to FALSE.}
 more than one value. Defaults to TRUE.}
 }
 \value{
-Data frame of d18Obw, d18Ophos, and d18Ocarb estimates for every
-combination of the supplied arguments.
+Data frame of d18Obw, d18Ophos, and d18Ocarb estimates (with all
+intermediate values) for every combination of the supplied arguments.
 }
 \description{
-This function combines the Species, Food, Environment, Inputs, and Ouputs,
-and d18Obodywater functions to generate plots of estimates of oxygen-18
-enrichment of animal bodywater against variables input by user.
+This function combines the Species, Food, Environment, Inputs, Outputs, and
+d18Obw_Estimation functions to estimate oxygen-18 enrichment of animal body
+water, enamel phosphate, and enamel carbonate. Any argument can be a vector,
+in which case the model is evaluated for every combination of values, and
+(with \code{PlotRange = TRUE}) d18Obw is plotted against each varying argument.
+}
+\details{
+Any model argument left out (\code{NULL}, the default) is replaced with the
+corresponding Herbivore Standard value, a self-consistent reference animal:
+body mass 30 kg, WEI 0.25, carbohydrate 0.85, protein 0.1, fat 0.05,
+digestibility 0.7, free water content of food 0.65, air temperature 15 deg C,
+relative humidity 0.75, d18Osw -3.25 per mil. The function reports which
+arguments it substituted.
 }
 \examples{
 # Single set of parameters for a herbivore
@@ -84,5 +94,8 @@ OxyProxy(
   sweating_species = FALSE,
   PlotRange = FALSE
 )
+
+# The Herbivore Standard animal (all model arguments left out)
+OxyProxy(PlotRange = FALSE)
 
 }

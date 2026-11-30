@@ -2,7 +2,7 @@
 % Please edit documentation in R/OutputsFunction.R
 \name{Outputs}
 \alias{Outputs}
-\title{Calculates all variables of oxygen input from physiology and diet.}
+\title{Calculates all variables of oxygen output from physiology and diet.}
 \usage{
 Outputs(inputs = 0, sweating_species = FALSE)
 }

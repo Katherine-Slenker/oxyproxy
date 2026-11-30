@@ -73,4 +73,5 @@ carnivore_food <- Food(
   Fat_Content = 0.2,
   Free_Water_Content_Food = 0.7
 )
+
 }

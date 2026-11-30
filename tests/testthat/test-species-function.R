@@ -47,9 +47,12 @@ describe("Species()", {
     expect_false(is.nan(out$EnergyExp))
   })
 
-  it("doesn't hang and produces NA for changeConstant = TRUE in non-interactive use", {
-    # readline() returns "" non-interactively; as.numeric("") is NA.
-    out <- Species(body_mass = 600, water_economy_index = 0.4, changeConstant = TRUE)
-    expect_true(is.na(out$Urea))
+  it("refuses changeConstant = TRUE outside an interactive session", {
+    # readline() would return "" non-interactively, silently turning constants into NA.
+    skip_if(interactive())
+    expect_error(
+      Species(body_mass = 600, water_economy_index = 0.4, changeConstant = TRUE),
+      "interactive"
+    )
   })
 })

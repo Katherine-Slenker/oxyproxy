@@ -22,7 +22,7 @@ A data frame with all combinations of input values and 5 columns:
 \item airtemp - Air temperature ( deg C)
 \item MAT - Mean annual temperature ( deg K)
 \item d18Osw - d18O enrichment of surface water (per mil)
-\item dairH2O - d18O enirchment of inhaled air (per mil)
+\item dairH2O - d18O enrichment of inhaled air (per mil)
 \item dairH2OSW - Difference between air and surface water d18O enrichment (per mil)
 }
 }

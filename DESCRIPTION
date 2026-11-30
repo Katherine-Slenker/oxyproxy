@@ -11,11 +11,15 @@ Authors@R: c(
     person("Quinn", "Mattison", role = "aut"),
     person("Jenny", "McGuire", role = "aut")
   )
-Description: Generates a predicted value of oxygen-18 enrichment in animal bodywater and tooth enamel given all oxygen inputs (atmospheric oxygen, air water vapor, bound oxygen in food, free water in food, and drinking water), oxygen outputs (exhaled CO2, urea, fecal water, urine, respiratory water vapor, transcutaneous water vapor, and sweat), and species-specific values (body mass, water economy index) relative to environmental values (temperature, oxygen-18 enrichment of surface water, and relative humidity).
+Description: Generates a predicted value of oxygen-18 enrichment in animal body water and tooth enamel given all oxygen inputs (atmospheric oxygen, air water vapor, bound oxygen in food, free water in food, and drinking water), oxygen outputs (exhaled CO2, urea, fecal water, urine, respiratory water vapor, transcutaneous water vapor, and sweat), and species-specific values (body mass, water economy index) relative to environmental values (temperature, oxygen-18 enrichment of surface water, and relative humidity), following the
+    steady-state mass balance model of Kohn (1996) <doi:10.1016/S0016-7037(96)00240-2>.
+    The model can also be run in reverse to estimate relative humidity from
+    measured oxygen-18 enrichment of tooth enamel carbonate.
 License: MIT + file LICENSE
+Depends:
+    R (>= 4.1.0)
 Encoding: UTF-8
 NeedsCompilation: no
-Packaged: 2026-02-20 14:44:01 UTC; KatieSlenker
 URL: https://katherine-slenker.github.io/oxyproxy/,
         https://github.com/Katherine-Slenker/oxyproxy
 BugReports: https://github.com/Katherine-Slenker/oxyproxy/issues

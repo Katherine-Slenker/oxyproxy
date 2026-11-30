@@ -5,13 +5,13 @@
 # free water content of food 0.65, air temp 15, d18Osw -3.25, humidity 0.75
 herbivore_standard <- list(
   model_air_temperature         = 15,
-  model_d18O_Surfacewater       = -3.25,
+  model_d18O_surfacewater       = -3.25,
   model_Digestibility_of_food   = 0.7,
   model_Carbohydrate_Content    = 0.85,
   model_Protein_Content         = 0.1,
   model_Fat_Content             = 0.05,
   model_Free_Water_Content_Food = 0.65,
-  model_Body_mass               = 30,
+  model_bodymass               = 30,
   model_WaterEconomyIndex       = 0.25
 )
 

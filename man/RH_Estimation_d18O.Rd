@@ -10,7 +10,7 @@ RH_Estimation_d18O(d18O_carbonate = numeric(0))
 }
 \arguments{
 \item{d18O_carbonate}{Numeric. Oxygen-18 enrichment within the carbonate (CO3)
-component of enamel bioapatite.(per mil VPDB)}
+component of enamel bioapatite (per mil VSMOW).}
 }
 \value{
 Data frame with estimated d18Oenamel-phosphate, and d18Obw values.

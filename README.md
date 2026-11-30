@@ -62,6 +62,15 @@ remotes::install_github("Katherine-Slenker/oxyproxy")
 library(oxyproxy)
 ```
 
+To also install the vignettes (worked examples), use:
+
+```r
+remotes::install_github("Katherine-Slenker/oxyproxy", build_vignettes = TRUE)
+browseVignettes("oxyproxy")
+```
+
+The vignettes are also available on the [package website](https://katherine-slenker.github.io/oxyproxy/).
+
 ## Usage
 
 OxyProxy has two main functions, plus the component functions they are built from.
@@ -96,13 +105,13 @@ Give a measured δ¹⁸O of tooth enamel carbonate along with the animal and env
 example <- RH_Estimation_OxyProxy(
   sampled_d18Ocarbonate = 18.7,
   model_air_temperature = 6.7,
-  model_d18O_Surfacewater = -14.7,
+  model_d18O_surfacewater = -14.7,
   model_Digestibility_of_food = 0.592,
   model_Carbohydrate_Content = 0.82,
   model_Protein_Content = 0.11,
   model_Fat_Content = 0.07,
   model_Free_Water_Content_Food = 0.5,
-  model_Body_mass = 600,
+  model_bodymass = 600,
   model_WaterEconomyIndex = seq(0.5, 0.55, 0.01),
   changeConstant = FALSE,
   sweating_species = FALSE,
@@ -138,7 +147,7 @@ The two main functions are built from smaller functions, which you can also call
 
 | Argument | Description |
 |----------|-------------|
-| `model_bodymass` / `model_Body_mass` | Body mass of the animal (kg) |
+| `model_bodymass` | Body mass of the animal (kg) |
 | `model_WaterEconomyIndex` | Water economy index |
 | `model_Digestibility_of_food` | Fraction of food that is digestible (0–1) |
 | `model_Carbohydrate_Content` | Fraction of digestible food that is carbohydrate (0–1) |
@@ -147,7 +156,7 @@ The two main functions are built from smaller functions, which you can also call
 | `model_Free_Water_Content_Food` | Fraction of food mass that is free water (0–1) |
 | `model_air_temperature` | Air temperature (°C) |
 | `model_Relative_Humidity` | Relative humidity (0–1) |
-| `model_d18O_surfacewater` / `model_d18O_Surfacewater` | δ¹⁸O of local surface water (‰ VSMOW) |
+| `model_d18O_surfacewater` | δ¹⁸O of local surface water (‰ VSMOW) |
 | `sampled_d18Ocarbonate` | Measured δ¹⁸O of tooth enamel carbonate |
 | `sweating_species` | `TRUE` if the species sweats, `FALSE` if not |
 | `PlotRange` | `TRUE` to plot the range of model results |
@@ -155,6 +164,8 @@ The two main functions are built from smaller functions, which you can also call
 | `printinfo` | `TRUE` to print extra information while the model runs (`RH_Estimation_OxyProxy()` only) |
 
 Carbohydrate, protein, and fat content should add up to 1.
+
+Any model argument you leave out is replaced with the matching value for the **Herbivore Standard**, a built-in reference animal (body mass 30 kg, WEI 0.25, digestibility 0.7, carbohydrate/protein/fat 0.85/0.1/0.05, free water in food 0.65, air temperature 15 °C, relative humidity 0.75, surface water δ¹⁸O −3.25‰). The functions report which arguments they substituted.
 
 See each function's help page (`?OxyProxy`, `?RH_Estimation_OxyProxy`) for full details.
 

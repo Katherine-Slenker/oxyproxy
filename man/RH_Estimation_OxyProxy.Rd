@@ -2,20 +2,20 @@
 % Please edit documentation in R/RH_Estimation_OxyProxy.R
 \name{RH_Estimation_OxyProxy}
 \alias{RH_Estimation_OxyProxy}
-\title{Plots estimated values of relative humidity converted from measurements of
-d18Oenamel-carbonate.}
+\title{Estimates relative humidity from measured oxygen-18 enrichment of tooth
+enamel carbonate.}
 \usage{
 RH_Estimation_OxyProxy(
-  sampled_d18Ocarbonate = 0,
-  model_air_temperature = 0,
-  model_d18O_Surfacewater = 0,
-  model_Digestibility_of_food = 0,
-  model_Carbohydrate_Content = 0,
-  model_Protein_Content = 0,
-  model_Fat_Content = 0,
-  model_Free_Water_Content_Food = 0,
-  model_Body_mass = 0,
-  model_WaterEconomyIndex = 0,
+  sampled_d18Ocarbonate,
+  model_air_temperature = NULL,
+  model_d18O_surfacewater = NULL,
+  model_Digestibility_of_food = NULL,
+  model_Carbohydrate_Content = NULL,
+  model_Protein_Content = NULL,
+  model_Fat_Content = NULL,
+  model_Free_Water_Content_Food = NULL,
+  model_bodymass = NULL,
+  model_WaterEconomyIndex = NULL,
   changeConstant = FALSE,
   sweating_species = FALSE,
   PlotRange = TRUE,
@@ -24,20 +24,19 @@ RH_Estimation_OxyProxy(
 }
 \arguments{
 \item{sampled_d18Ocarbonate}{Numeric. Measured d18O of enamel carbonate
-(per mil VSMOW).}
+(per mil VSMOW). Required.}
 
-\item{model_air_temperature}{Numeric. Air temperature in deg C. Enter 0 to
-substitute the Herbivore Standard value.}
+\item{model_air_temperature}{Numeric. Air temperature in deg C. Zero and
+negative values are valid.}
 
-\item{model_d18O_Surfacewater}{Numeric. d18O of local surface water
-(per mil VSMOW). Enter 0 to substitute the Herbivore Standard value.}
+\item{model_d18O_surfacewater}{Numeric. d18O of local surface water
+(per mil VSMOW). Zero and negative values are valid.}
 
 \item{model_Digestibility_of_food}{Numeric. Digestible organic matter as a
-proportion of ingested matter, greater than 0 and at most 1. Enter 0 to
-substitute the Herbivore Standard value.}
+proportion of ingested matter, greater than 0 and at most 1.}
 
 \item{model_Carbohydrate_Content}{Numeric. Proportion of carbohydrate in the
-diet, between 0 and 1.}
+diet, between 0 and 1. Carbohydrate, protein, and fat content must sum to 1.}
 
 \item{model_Protein_Content}{Numeric. Proportion of protein in the diet,
 between 0 and 1.}
@@ -48,37 +47,42 @@ between 0 and 1.}
 \item{model_Free_Water_Content_Food}{Numeric. Proportion of free water in
 food, between 0 and 1.}
 
-\item{model_Body_mass}{Numeric. Body mass in kg. Must be greater than 0.}
+\item{model_bodymass}{Numeric. Body mass in kg. Must be greater than 0.}
 
 \item{model_WaterEconomyIndex}{Numeric. Water economy index (ml/kJ). Must be
 greater than 0; values between 0.05 and 0.6 are typical.}
 
 \item{changeConstant}{Logical. If TRUE, prompts for values overriding the
-model constants. Defaults to FALSE.}
+model constants (interactive sessions only). Defaults to FALSE.}
 
 \item{sweating_species}{Logical. Whether the species sweats. Defaults to FALSE.}
 
 \item{PlotRange}{Logical. If TRUE, plots relative humidity against any
 argument given more than one value. Defaults to TRUE.}
 
-\item{printinfo}{Logical. If TRUE, prints the computed humidity values.}
+\item{printinfo}{Logical. If TRUE, reports the computed humidity values as a
+message.}
 }
 \value{
-Plots of estimates of relative humidity versus d18Obodywater values
-and user-input variables.
+Data frame of relative humidity estimates (column \code{Humidity}, as a
+proportion) and all intermediate values, for every combination of the
+supplied arguments.
 }
 \description{
 This function combines the RH_Estimation_d18O, Species, Food,
-RH_Estimation_Environment, RH_Estimation_Inputs, and Outputs functions to
-generate plots of estimates of relative humidity against measurements of
-d18Oenamel-carbonate (converted to d18Obodywater) and variables input by user.
+RH_Estimation_Environment, RH_Estimation_Inputs, Outputs, and RH_Estimation
+functions to run the oxygen mass balance model in reverse: given a measured
+d18O of enamel carbonate (converted to d18O of body water), it estimates the
+relative humidity consistent with the animal's physiology, diet, and
+environment. With \code{PlotRange = TRUE}, it also plots relative humidity against
+each argument given more than one value.
 }
 \details{
-Any argument left at 0 is replaced with the corresponding Herbivore Standard
-value, a self-consistent reference animal: body mass 30 kg, WEI 0.25,
-carbohydrate 0.85, protein 0.1, fat 0.05, digestibility 0.7, free water
-content of food 0.65, air temperature 15 deg C, d18Osw -3.25 per mil. The
-function reports which arguments it substituted.
+Any model argument left out (\code{NULL}, the default) is replaced with the
+corresponding Herbivore Standard value, a self-consistent reference animal:
+body mass 30 kg, WEI 0.25, carbohydrate 0.85, protein 0.1, fat 0.05,
+digestibility 0.7, free water content of food 0.65, air temperature 15 deg C,
+d18Osw -3.25 per mil. The function reports which arguments it substituted.
 
 The standard also fixes a relative humidity of 0.75. Running
 \code{\link[=OxyProxy]{OxyProxy()}} on the same parameters and feeding the resulting
@@ -93,15 +97,18 @@ warns when this happens and marks those estimates in red on the plots.
 RH_Estimation_OxyProxy(
   sampled_d18Ocarbonate = 20,
   model_air_temperature = 4,
-  model_d18O_Surfacewater = -8,
+  model_d18O_surfacewater = -8,
   model_Digestibility_of_food = 0.6,
   model_Carbohydrate_Content = 0.8,
   model_Protein_Content = 0.15,
   model_Fat_Content = 0.05,
   model_Free_Water_Content_Food = 0.5,
-  model_Body_mass = 500,
+  model_bodymass = 500,
   model_WaterEconomyIndex = 0.4,
   PlotRange = FALSE
 )
+
+# The Herbivore Standard animal (all model arguments left out)
+RH_Estimation_OxyProxy(sampled_d18Ocarbonate = 26.05, PlotRange = FALSE)$Humidity
 
 }

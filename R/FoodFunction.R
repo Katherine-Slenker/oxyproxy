@@ -51,7 +51,7 @@
 #'   Fat_Content = 0.2,
 #'   Free_Water_Content_Food = 0.7
 #' )
-
+#'
 #' @export
 
 ## SET FUNCTION FOR FOOD
@@ -91,6 +91,10 @@ Food <- function(digestibility_of_food = numeric(0), Carbohydrate_Content = nume
     stop("Enter Free Water Content of Food as Proportion Value between 0 and 1 (ex: 0.4)")
   }
 
+  if (isTRUE(changeConstant) && !interactive()) {
+    stop("changeConstant = TRUE prompts for new constant values, so it needs an interactive R session")
+  }
+
   ## 1. PREPPING DATAFRAME FOR OUTPUTS ===========================================
   # Width = number of variables
   # Length = number of combination of results
@@ -108,9 +112,7 @@ Food <- function(digestibility_of_food = numeric(0), Carbohydrate_Content = nume
 
   # FILLING DATAFRAME WITH ARGUMENTS VALUES AND CONSTANTS
 
-  message("CAUTION !!! Carbohydrate_Content, Protein_Content and Fat_Content arguments must sum to 1")
-
-  message("Energy Extraction Efficiency, fractions (O, H, energy) of carbohydrate, protein and fat are standardized constants extracted from Kohn models and litterature,
+  message("Energy Extraction Efficiency, fractions (O, H, energy) of carbohydrate, protein and fat are standardized constants extracted from Kohn models and literature,
          but it can be modified by user by modifying the argument changeConstant to TRUE")
 
   # free H2O content of food ===================================================
@@ -209,7 +211,7 @@ Food <- function(digestibility_of_food = numeric(0), Carbohydrate_Content = nume
     Ofat_temp <- readline("Please enter a SINGLE value for the oxygen coming from fat, 2 is the default value : ")
     DF_outputs$Ofat <- as.numeric(Ofat_temp)
 
-    Hfat_temp <- readline("Please enter a SINGLE value for the hydrogen coming from fat, 6 is the default value : ")
+    Hfat_temp <- readline("Please enter a SINGLE value for the hydrogen coming from fat, 60 is the default value : ")
     DF_outputs$Hfat <- as.numeric(Hfat_temp)
   }
 
@@ -222,6 +224,18 @@ Food <- function(digestibility_of_food = numeric(0), Carbohydrate_Content = nume
   }
   Col_foodfatcontent_temp <- rep(Col_foodfatcontent_temp, (length(Digestibility) * length(foodcarbcontent) * length(foodproteincontent)))
   DF_outputs$foodfatcontent <- Col_foodfatcontent_temp
+
+  # Carbohydrate, protein and fat proportions should sum to 1 ====================
+  macro_sum <- DF_outputs$foodcarbcontent + DF_outputs$foodproteincontent + DF_outputs$foodfatcontent
+  if (any(abs(macro_sum - 1) > 1e-6)) {
+    warning(
+      "Carbohydrate_Content, Protein_Content and Fat_Content should sum to 1; ",
+      sum(abs(macro_sum - 1) > 1e-6), " of ", length(macro_sum),
+      " combinations do not (sums range from ", round(min(macro_sum), 3),
+      " to ", round(max(macro_sum), 3), ").",
+      call. = FALSE
+    )
+  }
 
 
   return(DF_outputs)

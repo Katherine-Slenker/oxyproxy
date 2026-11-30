@@ -31,7 +31,7 @@ This vignette shows how to:
 3. Explore how the estimate depends on uncertain inputs
 4. Recognize and interpret estimates that fall outside 0–100%
 
-Examples use a measured enamel carbonate δ18O of **23 ‰** and, for the animal and environment, the
+Examples use a measured enamel carbonate δ18O of **25 ‰** and, for the animal and environment, the
 **Herbivore Standard**, a self-consistent reference animal built into oxyproxy:
 
 | Parameter | Herbivore Standard value |
@@ -58,7 +58,7 @@ library(oxyproxy)
 ## The measured sample
 
 ```{r}
-sample_carbonate <- 23 # measured d18O of enamel carbonate (per mil VSMOW)
+sample_carbonate <- 25 # measured d18O of enamel carbonate (per mil VSMOW)
 ```
 
 ## Step 1 — Estimate relative humidity with `RH_Estimation_OxyProxy()`
@@ -71,13 +71,13 @@ estimates.
 rh_out <- RH_Estimation_OxyProxy(
   sampled_d18Ocarbonate = sample_carbonate,
   model_air_temperature = 15,
-  model_d18O_Surfacewater = -3.25,
+  model_d18O_surfacewater = -3.25,
   model_Digestibility_of_food = 0.7,
   model_Carbohydrate_Content = 0.85,
   model_Protein_Content = 0.1,
   model_Fat_Content = 0.05,
   model_Free_Water_Content_Food = 0.65,
-  model_Body_mass = 30,
+  model_bodymass = 30,
   model_WaterEconomyIndex = 0.25,
   changeConstant = FALSE,
   sweating_species = FALSE,
@@ -89,7 +89,7 @@ rh_out$Humidity
 
 `Humidity` is the estimated relative humidity as a proportion (multiply by 100 for a percentage).
 
-**Shortcut:** any argument left at `0` (the default) is replaced with its Herbivore Standard value, and
+**Shortcut:** any model argument you leave out is replaced with its Herbivore Standard value, and
 the function reports which arguments it substituted. So the call below gives the same result:
 
 ```{r}
@@ -152,14 +152,14 @@ population. Giving any argument a vector of values estimates humidity for every 
 rh_wei <- RH_Estimation_OxyProxy(
   sampled_d18Ocarbonate = sample_carbonate,
   model_air_temperature = 15,
-  model_d18O_Surfacewater = -3.25,
+  model_d18O_surfacewater = -3.25,
   model_Digestibility_of_food = 0.7,
   model_Carbohydrate_Content = 0.85,
   model_Protein_Content = 0.1,
   model_Fat_Content = 0.05,
   model_Free_Water_Content_Food = 0.65,
-  model_Body_mass = 30,
-  model_WaterEconomyIndex = seq(0.15, 0.35, 0.05),
+  model_bodymass = 30,
+  model_WaterEconomyIndex = seq(0.25, 0.45, 0.05),
   changeConstant = FALSE,
   sweating_species = FALSE,
   PlotRange = TRUE
@@ -185,13 +185,13 @@ water:
 rh_site <- RH_Estimation_OxyProxy(
   sampled_d18Ocarbonate = 18.7,
   model_air_temperature = 6.7,
-  model_d18O_Surfacewater = -14.7,
+  model_d18O_surfacewater = -14.7,
   model_Digestibility_of_food = 0.592,
   model_Carbohydrate_Content = 0.82,
   model_Protein_Content = 0.11,
   model_Fat_Content = 0.07,
   model_Free_Water_Content_Food = 0.5,
-  model_Body_mass = 600,
+  model_bodymass = 600,
   model_WaterEconomyIndex = seq(0.50, 0.55, 0.01),
   changeConstant = FALSE,
   sweating_species = FALSE,
@@ -220,13 +220,13 @@ keep only rows with humidity between 0 and 1 and positive drinking water intake:
 rh_grid <- RH_Estimation_OxyProxy(
   sampled_d18Ocarbonate = 18.7,
   model_air_temperature = 6.7,
-  model_d18O_Surfacewater = c(-14.7, -11.6),
+  model_d18O_surfacewater = c(-14.7, -11.6),
   model_Digestibility_of_food = 0.592,
   model_Carbohydrate_Content = 0.82,
   model_Protein_Content = 0.11,
   model_Fat_Content = 0.07,
   model_Free_Water_Content_Food = 0.5,
-  model_Body_mass = 600,
+  model_bodymass = 600,
   model_WaterEconomyIndex = seq(0.10, 0.30, 0.02),
   changeConstant = FALSE,
   sweating_species = FALSE,
