@@ -1,18 +1,18 @@
-# OxyProxy
+# oxyproxy
 
 Predicts the oxygen-18 enrichment (δ¹⁸O) of an animal's **body water** and **tooth enamel** using an oxygen mass-balance model. The model tracks every oxygen input and output for an animal, scaled by species-specific traits and local environmental conditions.
 
-OxyProxy can also run the model in reverse: given a measured δ¹⁸O of tooth enamel carbonate, it estimates the **relative humidity** the animal lived in.
+oxyproxy can also run the model in reverse: given a measured δ¹⁸O of tooth enamel carbonate, it estimates the **relative humidity** the animal lived in.
 
 ## Overview
 
-An animal's body water δ¹⁸O depends on where its oxygen comes from, where it goes, and how much each flux is fractionated along the way. OxyProxy sums those fluxes to give a steady-state body water value, then converts it to a predicted tooth enamel value.
+An animal's body water δ¹⁸O depends on where its oxygen comes from, where it goes, and how much each flux is fractionated along the way. oxyproxy sums those fluxes to give a steady-state body water value, then converts it to a predicted tooth enamel value.
 
 The predictions can be used to:
 
 - interpret δ¹⁸O measured in modern or fossil tooth enamel
 - reconstruct past relative humidity from tooth enamel
-- compare expected values across species with different physiologies
+- compare expected values across species with different water-use physiologies
 - explore how temperature, humidity, diet, and source water change animal δ¹⁸O
 
 ## Model components
@@ -54,7 +54,7 @@ The predictions can be used to:
 
 ## Installation
 
-OxyProxy is an R package. Install it from GitHub with the `remotes` package:
+oxyproxy is an R package. Install it from GitHub with the `remotes` package:
 
 ```r
 # install.packages("remotes")
@@ -73,7 +73,7 @@ The vignettes are also available on the [package website](https://katherine-slen
 
 ## Usage
 
-OxyProxy has two main functions, plus the component functions they are built from.
+oxyproxy has two main functions, plus the component functions they are built from.
 
 ### 1. Predict body water and tooth enamel δ¹⁸O: `OxyProxy()`
 
@@ -123,7 +123,7 @@ example <- RH_Estimation_OxyProxy(
 
 The two main functions are built from smaller functions, which you can also call on their own to look at each step of the model.
 
-**Forward model (used by `OxyProxy()`)**
+**δ¹⁸Obw estimation (used by `OxyProxy()`)**
 
 | Function | Step |
 |----------|------|
@@ -189,10 +189,10 @@ This approach builds on established oxygen isotope mass-balance models for anima
 
 ## Citation
 
-If you use OxyProxy in your research, please cite:
+If you use oxyproxy in your research, please cite:
 
 ```
-Slenker, K., Gibert Bret, C., Clementz, M., Barley, R., Mattison, Q., & McGuire, J. (2026). OxyProxy: An oxygen isotope mass-balance model for animal body water and tooth enamel. GitHub repository. https://github.com/Katherine-Slenker/oxyproxy
+Slenker, K., Gibert Bret, C., Clementz, M., Barley, R., Mattison, Q., & McGuire, J. (2026). oxyproxy: An oxygen isotope mass-balance model for animal body water and tooth enamel. GitHub repository. https://github.com/Katherine-Slenker/oxyproxy
 ```
 
 ## License
