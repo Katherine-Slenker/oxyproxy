@@ -1,7 +1,9 @@
 #' Herbivore Standard reference values
 #'
 #' The self-consistent reference animal that [OxyProxy()] and
-#' [RH_Estimation_OxyProxy()] use for any argument left out (`NULL`).
+#' [RH_Estimation_OxyProxy()] use for any argument left out (`NULL`): the
+#' "average herbivore" of Kohn (1996, Appendix C), with the water economy index
+#' after Nagy and Peterson (1988).
 #'
 #' @return Named list of Herbivore Standard values, keyed by argument name.
 #' @keywords internal

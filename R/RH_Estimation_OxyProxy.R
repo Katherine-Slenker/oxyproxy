@@ -13,21 +13,30 @@
 #'   (per mil VSMOW). Required.
 #' @param model_air_temperature Numeric. Air temperature in deg C. Zero and
 #'   negative values are valid.
+#'   If omitted, the Herbivore Standard value (15 deg C) is used.
 #' @param model_d18O_surfacewater Numeric. d18O of local surface water
 #'   (per mil VSMOW). Zero and negative values are valid.
+#'   If omitted, the Herbivore Standard value (-3.25 per mil) is used.
 #' @param model_Digestibility_of_food Numeric. Digestible organic matter as a
 #'   proportion of ingested matter, greater than 0 and at most 1.
+#'   If omitted, the Herbivore Standard value (0.7) is used.
 #' @param model_Carbohydrate_Content Numeric. Proportion of carbohydrate in the
 #'   diet, between 0 and 1. Carbohydrate, protein, and fat content must sum to 1.
+#'   If omitted, the Herbivore Standard value (0.85) is used.
 #' @param model_Protein_Content Numeric. Proportion of protein in the diet,
 #'   between 0 and 1.
+#'   If omitted, the Herbivore Standard value (0.1) is used.
 #' @param model_Fat_Content Numeric. Proportion of fat in the diet, between
 #'   0 and 1.
+#'   If omitted, the Herbivore Standard value (0.05) is used.
 #' @param model_Free_Water_Content_Food Numeric. Proportion of free water in
 #'   food, between 0 and 1.
+#'   If omitted, the Herbivore Standard value (0.65) is used.
 #' @param model_bodymass Numeric. Body mass in kg. Must be greater than 0.
+#'   If omitted, the Herbivore Standard value (30 kg) is used.
 #' @param model_WaterEconomyIndex Numeric. Water economy index (ml/kJ). Must be
 #'   greater than 0; values between 0.05 and 0.6 are typical.
+#'   If omitted, the Herbivore Standard value (0.25) is used.
 #' @param changeConstant Logical. If TRUE, prompts for values overriding the
 #'   model constants (interactive sessions only). Defaults to FALSE.
 #' @param sweating_species Logical. Whether the species sweats. Defaults to FALSE.
@@ -43,6 +52,12 @@
 #' digestibility 0.7, free water content of food 0.65, air temperature 15 deg C,
 #' d18Osw -3.25 per mil. The function reports which arguments it substituted.
 #'
+#' The Herbivore Standard is the "average herbivore" of Kohn (1996, Appendix C),
+#' with the water economy index after Nagy and Peterson (1988) and surface water
+#' d18O calculated from Kohn's (1996) Eq. 3 at 15 deg C. Unlike Kohn's average
+#' herbivore, which both sweats and pants, oxyproxy assumes a non-sweating
+#' species unless `sweating_species = TRUE`.
+#'
 #' The standard also fixes a relative humidity of 0.75. Running
 #' [OxyProxy()] on the same parameters and feeding the resulting
 #' d18Ocarb back through this function recovers that value.
@@ -50,6 +65,14 @@
 #' Estimated humidity is not constrained to 0-1. Values outside this range mean
 #' no humidity reproduces the sampled d18O with the given inputs; the function
 #' warns when this happens and marks those estimates in red on the plots.
+#'
+#' @references
+#' Kohn, M.J. (1996). Predicting animal d18O: accounting for diet and
+#'   physiological adaptation. Geochimica et Cosmochimica Acta 60, 4811-4829.
+#'   \doi{10.1016/S0016-7037(96)00240-2}
+#'
+#' Nagy, K.A., and Peterson, C.C. (1988). Scaling of Water Flux Rate in
+#'   Animals. University of California Press, Berkeley.
 #'
 #' @return Data frame of relative humidity estimates (column `Humidity`, as a
 #'   proportion) and all intermediate values, for every combination of the

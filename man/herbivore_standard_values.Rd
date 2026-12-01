@@ -11,6 +11,8 @@ Named list of Herbivore Standard values, keyed by argument name.
 }
 \description{
 The self-consistent reference animal that \code{\link[=OxyProxy]{OxyProxy()}} and
-\code{\link[=RH_Estimation_OxyProxy]{RH_Estimation_OxyProxy()}} use for any argument left out (\code{NULL}).
+\code{\link[=RH_Estimation_OxyProxy]{RH_Estimation_OxyProxy()}} use for any argument left out (\code{NULL}): the
+"average herbivore" of Kohn (1996, Appendix C), with the water economy index
+after Nagy and Peterson (1988).
 }
 \keyword{internal}
