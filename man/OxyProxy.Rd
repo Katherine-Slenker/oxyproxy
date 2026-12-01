@@ -116,9 +116,9 @@ OxyProxy(PlotRange = FALSE)
 
 }
 \references{
-Kohn, Matthew J. "Predicting Animal \eqn{\delta^{18}}{d18}O: Accounting for
+Kohn, Matthew J. "Predicting Animal d18O: Accounting for
 Diet and Physiological Adaptation." Geochimica et Cosmochimica Acta 60,
-no. 23 (1996): 4811-29. \doi{10.1016/S0016-7037(96)00240-2}
+no. 23 (1996): 4811-29. \url{https://doi.org/10.1016/S0016-7037(96)00240-2}
 
 Nagy, K.A., and Peterson, C.C. (1988). Scaling of Water Flux Rate in
 Animals. University of California Press, Berkeley.
